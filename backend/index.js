@@ -16,6 +16,15 @@ dotenv.config();
 
 const port = process.env.PORT || 8000;
 
+if (!process.env.CONNECT_APPLICATION_STRING) {
+  console.error("CONNECT_APPLICATION_STRING is not set. Copy .env.example to .env and fill it in.");
+  process.exit(1);
+}
+if (!process.env.JWT_SECRET) {
+  console.error("JWT_SECRET is not set. Copy .env.example to .env and fill it in.");
+  process.exit(1);
+}
+
 mongoose.connect(process.env.CONNECT_APPLICATION_STRING);
 
 // For registration Post call
@@ -54,7 +63,7 @@ app.post("/api/userLogin", async (req, res) => {
         email: user.email,
         password: user.password,
       },
-      "secret123"
+      process.env.JWT_SECRET
     );
 
     return res.json({ status: "ok", user: token });
